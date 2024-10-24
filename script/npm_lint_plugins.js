@@ -17,6 +17,37 @@ function pluginDefinesLint(pluginPath) {
 
   return packageData.scripts && packageData.scripts.lint;
 }
+if (passedArgs[0] && passedArgs[0][0] !== '-') {
+  // if the argument is --debug and not a plugin name npm test:plugins katello --debug
+  dirsKeys = dirsKeys.filter(dir => dir.endsWith(passedArgs[0]));
+  passedArgs.shift();
+}
+try {
+  const scriptPath = path.join(__dirname, 'lint', 'link-eslint-plugin.js');
+  execSync(`node ${scriptPath}`, { stdio: 'inherit' });
+} catch (error) {
+  console.error(`Error: ${error.message}`);
+}
+dirsKeys.forEach(dirsKey => {
+  const pluginPath = dirs[dirsKey];
+  const pluginLintScript = pluginDefinesLint(pluginPath);
+  if (pluginLintScript?.includes('tfm-lint')) {
+    const eslintConfigPath = path.join(
+      __dirname,
+      'lint',
+      '/lint_generic_config.js'
+    );
+    const eslint = spawn(
+      'npx',
+      ['eslint', path.join(pluginPath, 'webpack'), '-c', eslintConfigPath],
+      {
+        cwd: path.join(__dirname, '..'),
+        stdio: 'inherit',
+      }
+    );
+    eslint.on('error', error => {
+      console.error(`Error: ${error.message}`);
+    });
 
 if (passedArgs[0] && passedArgs[0][0] !== '-') {
   // if the argument is --fix and not a plugin name npm lint:plugins katello --fix
