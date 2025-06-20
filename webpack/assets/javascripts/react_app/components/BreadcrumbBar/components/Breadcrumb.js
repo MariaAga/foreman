@@ -4,9 +4,8 @@ import classNames from 'classnames';
 import {
   Breadcrumb as PfBreadcrumb,
   BreadcrumbItem,
-  TextContent,
-  Text,
-} from '@patternfly/react-core';
+  Content,
+  } from '@patternfly/react-core';
 import EllipsisWithTooltip from 'react-ellipsis-with-tooltip';
 import './Breadcrumbs.scss';
 
@@ -19,11 +18,11 @@ const Breadcrumb = ({
 }) => {
   if (isTitle) {
     return (
-      <TextContent>
-        <Text ouiaId="breadcrumb_title" component="h1">
+      <Content>
+        <Content ouiaId="breadcrumb_title" component="h1">
           {items[0].caption}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
     );
   }
 

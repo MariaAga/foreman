@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import {
   Spinner,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   Button,
   Split,
   SplitItem,
@@ -42,24 +42,20 @@ const InlineEdit = ({ onSave, value, textArea, attribute }) => {
           />
         </SplitItem>
         <SplitItem>
-          <Button
+          <Button icon={<CheckIcon />}
             ouiaId={`submit-${attribute}-button`}
             aria-label={`submit ${attribute}`}
             variant="plain"
             onClick={onSubmit}
-          >
-            <CheckIcon />
-          </Button>
+           />
         </SplitItem>
         <SplitItem>
-          <Button
+          <Button icon={<TimesIcon />}
             ouiaId={`clear-${attribute}-button`}
             aria-label={`clear ${attribute}`}
             variant="plain"
             onClick={onClear}
-          >
-            <TimesIcon />
-          </Button>
+           />
         </SplitItem>
       </Split>
     );
@@ -67,24 +63,22 @@ const InlineEdit = ({ onSave, value, textArea, attribute }) => {
   return (
     <Split>
       <SplitItem>
-        <Text
+        <Content
           aria-label={`${attribute} text value`}
           ouiaId={`${attribute}-text`}
-          component={TextVariants.p}
+          component={ContentVariants.p}
         >
           {inputValue || <i>{__('None provided')}</i>}
-        </Text>
+        </Content>
       </SplitItem>
       <SplitItem>
-        <Button
+        <Button icon={<PencilAltIcon />}
           ouiaId={`edit-${attribute}-button`}
           className="foreman-edit-icon"
           aria-label={`edit ${attribute}`}
           variant="plain"
           onClick={() => setEditing(true)}
-        >
-          <PencilAltIcon />
-        </Button>
+         />
       </SplitItem>
     </Split>
   );

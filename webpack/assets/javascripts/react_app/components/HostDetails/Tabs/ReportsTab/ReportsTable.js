@@ -49,7 +49,7 @@ const ReportsTable = ({ reports, status, fetchReports, error, origin }) => {
     emptyState = (
       <EmptyState
         icon={
-          <ExclamationCircleIcon color="var(--pf-v5-global--palette--red-200)" />
+          <ExclamationCircleIcon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--red-200 */ />
         }
         header={__('Something went wrong')}
         description={error}

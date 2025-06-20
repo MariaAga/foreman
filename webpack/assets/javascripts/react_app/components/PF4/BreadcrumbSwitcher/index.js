@@ -157,13 +157,11 @@ const BreadcrumbSwitcher = ({
           </div>
         }
       >
-        <Button
+        <Button icon={<ExchangeAltIcon />}
           ouiaId="breadcrumb-button"
           variant="plain"
           aria-label="open breadcrumb switcher"
-        >
-          <ExchangeAltIcon />
-        </Button>
+         />
       </Popover>
     </div>
   );

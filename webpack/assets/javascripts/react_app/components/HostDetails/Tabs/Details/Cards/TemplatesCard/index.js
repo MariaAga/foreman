@@ -73,16 +73,14 @@ const TemplatesCard = ({ hostName }) => {
                 </Td>
                 {editTemplatePermission && (
                   <Td>
-                    <Button
+                    <Button icon={<PencilAltIcon />}
                       ouiaId={`provisioning-templates-table-row-${template.name}-edit`}
                       component="a"
                       key="edit"
                       href={editTemplateUrl(template.id)}
                       variant="plain"
                       target="_blank"
-                    >
-                      <PencilAltIcon />
-                    </Button>
+                     />
                   </Td>
                 )}
               </Tr>

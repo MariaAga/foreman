@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { PropTypes } from 'prop-types';
-import { Button, Modal, ModalVariant, TreeView } from '@patternfly/react-core';
+import {
+	Button,
+	TreeView
+} from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { ColumnsIcon } from '@patternfly/react-icons';
 import { cloneDeep } from 'lodash';
 import { translate as __ } from '../../common/I18n';

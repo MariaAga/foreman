@@ -5,7 +5,7 @@ import {
   Masthead,
   MastheadToggle,
   MastheadMain,
-  MastheadBrand,
+  MastheadLogo, MastheadBrand,
   MastheadContent,
   Button,
 } from '@patternfly/react-core';
@@ -24,20 +24,18 @@ const Header = ({
   isLoading,
 }) => (
   <Masthead display={{ default: 'inline' }}>
-    <MastheadToggle>
-      <Button ouiaId="nav-toggle" onClick={onNavToggle} variant="plain">
-        <BarsIcon />
-      </Button>
+    
+    <MastheadMain><MastheadToggle>
+      <Button icon={<BarsIcon />} ouiaId="nav-toggle" onClick={onNavToggle} variant="plain" />
     </MastheadToggle>
-    <MastheadMain>
-      <MastheadBrand component="a" href={root}>
+      <MastheadBrand data-codemods><MastheadLogo data-codemods component="a" href={root}>
         <React.Fragment>
           <Brand src={logo} alt={brand} href={root} />
           <span className="navbar-brand-txt">
             <span>{brand}</span>
           </span>
         </React.Fragment>
-      </MastheadBrand>
+      </MastheadLogo></MastheadBrand>
     </MastheadMain>
     <MastheadContent>
       <HeaderToolbar {...props} isLoading={isLoading} />

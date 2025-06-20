@@ -23,7 +23,7 @@ import RelativeDateTime from '../../../common/dates/RelativeDateTime';
 const statusMapper = {
   failed: amount => (
     <>
-      <Icon color="var(--pf-v5-global--palette--red-100)">
+      <Icon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--red-100 */>
         <ExclamationCircleIcon />
       </Icon>
       {amount}
@@ -31,7 +31,7 @@ const statusMapper = {
   ),
   failed_restarts: amount => (
     <>
-      <Icon color="var(--pf-v5-global--palette--red-100)">
+      <Icon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--red-100 */>
         <SyncAltIcon />
       </Icon>{' '}
       {amount}
@@ -39,7 +39,7 @@ const statusMapper = {
   ),
   restarted: amount => (
     <>
-      <Icon color="var(--pf-v5-global--palette--orange-300)">
+      <Icon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--palette--orange-300 */>
         <SyncAltIcon />
       </Icon>{' '}
       {amount}
@@ -47,7 +47,7 @@ const statusMapper = {
   ),
   applied: amount => (
     <>
-      <Icon color="var(--pf-v5-global--success-color--100)">
+      <Icon color="var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--success-color--100 */>
         <CheckCircleIcon />
       </Icon>{' '}
       {amount}

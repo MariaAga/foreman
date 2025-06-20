@@ -58,24 +58,20 @@ export const InlineEdit = ({
             />
           </FlexItem>
           <FlexItem spacer={{ default: 'spacerNone' }}>
-            <Button
+            <Button icon={<CheckIcon />}
               variant="plain"
               aria-label="Save edits"
               ouiaId={`save-${name}`}
               onClick={handleSave}
-            >
-              <CheckIcon />
-            </Button>
+             />
           </FlexItem>
           <FlexItem spacer={{ default: 'spacerNone' }}>
-            <Button
+            <Button icon={<TimesIcon />}
               variant="plain"
               aria-label="Cancel edits"
               ouiaId={`cancel-edit-${name}`}
               onClick={handleCancel}
-            >
-              <TimesIcon />
-            </Button>
+             />
           </FlexItem>
         </>
       ) : (
@@ -88,14 +84,12 @@ export const InlineEdit = ({
           </FlexItem>
           {editPermission && (
             <FlexItem spacer={{ default: 'spacerNone' }}>
-              <Button
+              <Button icon={<PencilAltIcon />}
                 ouiaId={`edit-${name}`}
                 variant="plain"
                 aria-label="Edit"
                 onClick={() => setIsEditing(true)}
-              >
-                <PencilAltIcon />
-              </Button>
+               />
             </FlexItem>
           )}
         </>

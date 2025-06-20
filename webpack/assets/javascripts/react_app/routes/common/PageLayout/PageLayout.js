@@ -3,10 +3,8 @@ import PropTypes from 'prop-types';
 import { Col, Spinner } from 'patternfly-react';
 import {
   PageSection,
-  PageSectionVariants,
-  TextContent,
-  Text,
-} from '@patternfly/react-core';
+  Content,
+  } from '@patternfly/react-core';
 import { changeQuery } from '../../../common/urlHelpers';
 import BreadcrumbBar from '../../../components/BreadcrumbBar';
 import SearchBar from '../../../components/SearchBar';
@@ -27,11 +25,11 @@ const PageLayout = ({
   children,
 }) => {
   const title = (
-    <TextContent>
-      <Text ouiaId="breadcrumb_title" component="h1">
+    <Content>
+      <Content ouiaId="breadcrumb_title" component="h1">
         {header}
-      </Text>
-    </TextContent>
+      </Content>
+    </Content>
   );
 
   return (
@@ -41,7 +39,7 @@ const PageLayout = ({
       </Head>
 
       {(customBreadcrumbs || breadcrumbOptions) && (
-        <PageSection variant={PageSectionVariants.light} type="breadcrumb">
+        <PageSection hasBodyWrapper={false}  type="breadcrumb">
           <div id="breadcrumb">
             {customBreadcrumbs ||
               (breadcrumbOptions && <BreadcrumbBar {...breadcrumbOptions} />)}
@@ -50,7 +48,7 @@ const PageLayout = ({
       )}
 
       {(searchable || !toolbarButtons) && (
-        <PageSection variant={PageSectionVariants.light} type="breadcrumb">
+        <PageSection hasBodyWrapper={false}  type="breadcrumb">
           <div id="breadcrumb">{title}</div>
         </PageSection>
       )}
@@ -59,7 +57,7 @@ const PageLayout = ({
         beforeToolbarComponent ||
         isLoading ||
         toolbarButtons) && (
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection hasBodyWrapper={false} >
           {beforeToolbarComponent}
           <div className="title_filter_parent">
             <Col className="title_filter" md={6}>
@@ -87,7 +85,7 @@ const PageLayout = ({
           </div>
         </PageSection>
       )}
-      <PageSection variant={PageSectionVariants.light} type={pageSectionType}>
+      <PageSection hasBodyWrapper={false}  type={pageSectionType}>
         {children}
       </PageSection>
     </>

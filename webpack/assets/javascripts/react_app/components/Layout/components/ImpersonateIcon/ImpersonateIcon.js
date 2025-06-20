@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { EyeIcon } from '@patternfly/react-icons';
 import {
-  Tooltip,
-  TooltipPosition,
-  Modal,
-  ModalVariant,
-  Button,
+	Tooltip,
+	TooltipPosition,
+	Button
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { translate as __ } from '../../../../common/I18n';
 
 import './ImpersonateIcon.scss';

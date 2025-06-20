@@ -36,7 +36,7 @@ const HeaderToolbar = ({
           isLoading={isLoading}
         />
       </ToolbarGroup>
-      <ToolbarGroup align={{ default: 'alignRight' }}>
+      <ToolbarGroup align={{ default: "alignEnd" }}>
         <ToolbarItem className="notifications_container">
           <NotificationContainer data={{ url: notificationUrl }} />
         </ToolbarItem>

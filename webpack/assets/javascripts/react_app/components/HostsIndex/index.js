@@ -11,9 +11,8 @@ import {
   Button,
   Split,
   SplitItem,
-  TextContent,
-  Text,
-} from '@patternfly/react-core';
+  Content,
+  } from '@patternfly/react-core';
 import {
   Dropdown,
   DropdownItem,
@@ -340,11 +339,11 @@ const HostsIndex = () => {
       justifyContent={{ default: 'justifyContentSpaceBetween' }}
     >
       <FlexItem>
-        <TextContent>
-          <Text ouiaId="host-header-text" component="h1">
+        <Content>
+          <Content ouiaId="host-header-text" component="h1">
             {__('Hosts')}
-          </Text>
-        </TextContent>
+          </Content>
+        </Content>
       </FlexItem>
       <FlexItem align={{ default: 'alignRight' }}>
         <Split hasGutter>

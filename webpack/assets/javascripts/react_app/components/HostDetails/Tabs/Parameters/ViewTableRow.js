@@ -56,7 +56,7 @@ export const ViewParametersTableRow = ({
             param.associated_type === HOST_PARAM ? __('edit') : __('override')
           }
         >
-          <Button
+          <Button icon={<PencilAltIcon />}
             ouiaId={`view-parameters-table-row-edit-${rowIndex}`}
             aria-label={
               param.associated_type === HOST_PARAM
@@ -67,9 +67,7 @@ export const ViewParametersTableRow = ({
             onClick={() => {
               setEditingRow(rowIndex);
             }}
-          >
-            <PencilAltIcon />
-          </Button>
+           />
         </Tooltip>
       </Td>
     )}

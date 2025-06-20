@@ -121,7 +121,7 @@ export const FiltersForm = ({ roleName, roleId, isNew, data, history }) => {
       {(showOrgs || showLocations) && (
         <FormGroup
           label={__('Override?')}
-          labelIcon={
+          labelHelp={
             <Popover
               bodyContent={
                 <div>
@@ -170,7 +170,7 @@ export const FiltersForm = ({ roleName, roleId, isNew, data, history }) => {
         <>
           <FormGroup
             label={__('Unlimited?')}
-            labelIcon={
+            labelHelp={
               <Popover
                 bodyContent={
                   <div>

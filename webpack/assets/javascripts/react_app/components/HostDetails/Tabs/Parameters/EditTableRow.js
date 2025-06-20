@@ -190,7 +190,7 @@ export const EditParametersTableRow = ({
         <Td isActionCell className="parameters-row-actions">
           <>
             <Tooltip content={__('Cancel')}>
-              <Button
+              <Button icon={<TimesIcon />}
                 ouiaId={`edit-parameters-table-row-cancel-${rowIndex}`}
                 aria-label={`cancel ${param.name} edit`}
                 variant="plain"
@@ -200,12 +200,10 @@ export const EditParametersTableRow = ({
                   setType(param.parameter_type);
                   setValue(param.value);
                 }}
-              >
-                <TimesIcon />
-              </Button>
+               />
             </Tooltip>
             <Tooltip content={__('Submit edit')}>
-              <Button
+              <Button icon={<CheckIcon />}
                 ouiaId={`edit-parameters-table-row-submit-${rowIndex}`}
                 aria-label={`submit ${param.name} edit`}
                 variant="plain"
@@ -214,9 +212,7 @@ export const EditParametersTableRow = ({
                   onSubmit();
                 }}
                 isDisabled={name.includes(' ')}
-              >
-                <CheckIcon />
-              </Button>
+               />
             </Tooltip>
           </>
         </Td>

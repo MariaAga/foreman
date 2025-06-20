@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import {
-  Card,
-  CardBody,
-  CardTitle,
-  CardHeader,
-  Modal,
-  ModalVariant,
+	Card,
+	CardBody,
+	CardTitle,
+	CardHeader
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import classNames from 'classnames';
 import DonutChart from '../common/charts/DonutChart';
 import BarChart from '../common/charts/BarChart';

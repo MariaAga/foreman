@@ -5,7 +5,6 @@ import {
   EmptyStateVariant,
   EmptyStateBody,
   EmptyStateActions,
-  EmptyStateHeader,
   EmptyStateFooter,
 } from '@patternfly/react-core';
 import { emptyStatePatternPropTypes } from './EmptyStatePropTypes';
@@ -54,11 +53,10 @@ const EmptyStatePattern = props => {
     );
 
   return (
-    <EmptyState variant={EmptyStateVariant.xl}>
+    <EmptyState  headingLevel="h5"   titleText={<>{header}</>} variant={EmptyStateVariant.xl}>
       <span className="empty-state-icon">
         <EmptyStateIcon />
       </span>
-      <EmptyStateHeader titleText={<>{header}</>} headingLevel="h5" />
       <EmptyStateBody>
         <div className="empty-state-description">{description}</div>
         <DocumentationBlock />

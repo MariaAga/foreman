@@ -10,9 +10,7 @@ import {
   ToolbarGroup,
   ToolbarItem,
   PageSection,
-  PageSectionVariants,
-  TextContent,
-  Text,
+  Content,
   PaginationVariant,
 } from '@patternfly/react-core';
 
@@ -208,25 +206,25 @@ const TableIndexPage = ({
         <title>{header}</title>
       </Head>
       {breadcrumbOptions && (
-        <PageSection variant={PageSectionVariants.light} type="breadcrumb">
+        <PageSection hasBodyWrapper={false}  type="breadcrumb">
           <BreadcrumbBar {...breadcrumbOptions} />
         </PageSection>
       )}
-      <PageSection
-        variant={PageSectionVariants.light}
+      <PageSection hasBodyWrapper={false}
+        
         className="table-title-section"
       >
         {customHeader || (
-          <TextContent>
-            <Text ouiaId="header-text" component="h1">
+          <Content>
+            <Content ouiaId="header-text" component="h1">
               {header}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
         )}
       </PageSection>
       {beforeToolbarComponent}
-      <PageSection
-        variant={PageSectionVariants.light}
+      <PageSection hasBodyWrapper={false}
+        
         className="table-toolbar-section"
       >
         <Toolbar ouiaId="table-toolbar" className="table-toolbar">
@@ -255,9 +253,9 @@ const TableIndexPage = ({
             )}
             {(customToolbarItems || actionButtons.length > 0) && (
               <ToolbarGroup
-                align={{ default: 'alignLeft' }}
+                align={{ default: "alignStart" }}
                 className="table-toolbar-actions"
-                variant="button-group"
+                variant="action-group"
               >
                 {actionButtons.length > 0 && (
                   <ToolbarItem>
@@ -281,8 +279,8 @@ const TableIndexPage = ({
           </ToolbarContent>
         </Toolbar>
       </PageSection>
-      <PageSection
-        variant={PageSectionVariants.light}
+      <PageSection hasBodyWrapper={false}
+        
         className="table-section"
       >
         {children || (
