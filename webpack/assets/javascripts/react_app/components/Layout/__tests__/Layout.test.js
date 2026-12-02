@@ -3,14 +3,17 @@ import { Provider } from 'react-redux';
 import configureMockStore from 'redux-mock-store';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { fireEvent, screen, render, act } from '@testing-library/react';
-import "@testing-library/jest-dom/extend-expect"; // for toBeVisable
+import '@testing-library/jest-dom/extend-expect'; // for toBeVisable
 import Layout from '../index';
 import { layoutData, fullLayoutStore } from '../Layout.fixtures';
 import { initMockStore } from '../../../common/testHelpers';
+import { getValue, setValue } from '../../../common/SessionStorage';
 import { reducers } from '../index';
 
 const mockStore = configureMockStore(reducers);
 const store = mockStore({ ...initMockStore, ...fullLayoutStore });
+
+const NAV_STATE_KEY = `["navCollapsed","pinnedPath"]`;
 
 jest.useFakeTimers();
 describe('Layout', () => {
@@ -44,7 +47,9 @@ describe('Layout', () => {
         </Router>
       </Provider>
     );
-    const toggle = container.querySelector('[data-ouia-component-id="nav-toggle"]');
+    const toggle = container.querySelector(
+      '[data-ouia-component-id="nav-toggle"]'
+    );
     expect(toggle.querySelector('svg')).toBeInTheDocument();
     expect(toggle.querySelector('.pf-v6-c-icon')).toBeNull();
   });
@@ -78,6 +83,9 @@ describe('Layout', () => {
     };
 
     beforeEach(() => {
+      // RTL unmounts the previous tree after the previous afterEach, so its
+      // effects can re-write the key; clear again here, after that unmount.
+      window.sessionStorage.removeItem(NAV_STATE_KEY);
       pageWidth = DESKTOP_WIDTH;
       clientWidthSpy = jest
         .spyOn(HTMLElement.prototype, 'clientWidth', 'get')
@@ -85,6 +93,7 @@ describe('Layout', () => {
     });
     afterEach(() => {
       clientWidthSpy.mockRestore();
+      window.sessionStorage.removeItem(NAV_STATE_KEY);
     });
 
     it('closes the sidebar below 75rem and opens it again above', () => {
@@ -102,14 +111,42 @@ describe('Layout', () => {
       pageWidth = MOBILE_WIDTH;
       const { sidebar } = renderLayout();
       expect(sidebar()).toHaveClass('pf-m-collapsed');
-      fireEvent.click(screen.getByRole('button', { name: 'Side navigation toggle' }));
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Side navigation toggle' })
+      );
       expect(sidebar()).toHaveClass('pf-m-expanded');
     });
 
     it('collapses the sidebar from the toggle on desktop', () => {
       const { sidebar } = renderLayout();
-      fireEvent.click(screen.getByRole('button', { name: 'Side navigation toggle' }));
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Side navigation toggle' })
+      );
       expect(sidebar()).toHaveClass('pf-m-collapsed');
+    });
+
+    it('restores the collapsed sidebar from session storage on mount', () => {
+      setValue(NAV_STATE_KEY, { navCollapsed: true });
+      const { sidebar } = renderLayout();
+      expect(sidebar()).toHaveClass('pf-m-collapsed');
+    });
+
+    it('persists the desktop toggle to session storage', () => {
+      const { sidebar } = renderLayout();
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Side navigation toggle' })
+      );
+      expect(sidebar()).toHaveClass('pf-m-collapsed');
+      expect(getValue(NAV_STATE_KEY).navCollapsed).toBe(true);
+    });
+
+    it('does not persist the mobile overlay toggle', () => {
+      pageWidth = MOBILE_WIDTH;
+      renderLayout();
+      fireEvent.click(
+        screen.getByRole('button', { name: 'Side navigation toggle' })
+      );
+      expect(getValue(NAV_STATE_KEY)).toBeNull();
     });
   });
 });
