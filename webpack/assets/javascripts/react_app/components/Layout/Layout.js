@@ -11,6 +11,8 @@ import { layoutPropTypes, layoutDefaultProps } from './LayoutHelper';
 import { InstanceBanner } from './components/InstanceBanner';
 import Header from './components/Toolbar/Header';
 import Navigation from './Navigation';
+import PersistSidebarState from './PersistSidebarState';
+import { getIsNavbarCollapsed } from './LayoutSessionStorage';
 import './layout.scss';
 
 const Layout = ({
@@ -34,6 +36,7 @@ const Layout = ({
     <FlexItem grow={{ default: 'grow' }} style={{ minHeight: 0 }}>
       <Page
         isManagedSidebar
+        defaultManagedSidebarIsOpen={!getIsNavbarCollapsed()}
         mainContainerId="foreman-main-container"
         masthead={<Header data={data} isLoading={isLoading} />}
         id="foreman-page"
@@ -50,6 +53,7 @@ const Layout = ({
           </PageSidebar>
         }
       >
+        <PersistSidebarState />
         {children}
       </Page>
     </FlexItem>
